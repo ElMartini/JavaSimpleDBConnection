@@ -1,17 +1,22 @@
 package app.bookstore.authors;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/authors")
 public class AuthorController {
 
-    private final AuthorRepository authorRepository;
+    private final AuthorService authorService;
 
-    AuthorController(AuthorRepository authorRepository) {
-        this.authorRepository = authorRepository;
+    AuthorController(AuthorService authorService) {
+        this.authorService = authorService;
     }
 
 
+    @PostMapping("")
+    @ResponseStatus(HttpStatus.CREATED)
+    Author create(@RequestBody Author author){
+        return authorService.createAuthor(author);
+    }
 }
